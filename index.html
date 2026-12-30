@@ -259,15 +259,134 @@
   .funnel-row .fnum{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; color:var(--teal-dark); white-space:nowrap; margin-left:20px;}
   .funnel-row.tam{border-color:var(--teal); background:#F3FBF9;}
 
-  /* ---------- UNIT ECON ---------- */
-  .econ-head{max-width:640px; margin-bottom:48px;}
+  /* ---------- UNIT ECON & SIMULATOR ---------- */
+  .econ-head{max-width:680px; margin-bottom:40px;}
   .econ-head h2{font-size:clamp(28px,3.4vw,40px); margin-bottom:14px;}
   .econ-head p{font-size:16px; color:var(--navy-70);}
   .econ-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
   @media (max-width:760px){ .econ-grid{grid-template-columns:repeat(2,1fr);} }
-  .econ-cell{background:var(--white); padding:32px 24px;}
-  .econ-cell .val{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:28px; color:var(--navy); margin-bottom:6px;}
-  .econ-cell .lbl{font-size:12.5px; color:var(--navy-45); letter-spacing:0.02em;}
+  .econ-cell{background:var(--white); padding:28px 24px;}
+  .econ-cell .val{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px; color:var(--navy); margin-bottom:6px;}
+  .econ-cell .val.accent{color:var(--teal-dark);}
+  .econ-cell .lbl{font-size:12px; color:var(--navy-45); letter-spacing:0.04em; text-transform:uppercase; font-weight:600;}
+
+  .sim-shell{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:32px;
+    box-shadow:var(--shadow);
+  }
+  @media (max-width:720px){ .sim-shell{padding:20px;} }
+  .sim-topbar{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:24px; margin-bottom:28px; border-bottom:1px solid var(--line);
+  }
+  .sim-toggle{
+    display:inline-flex; background:var(--sand-2); border:1px solid var(--line);
+    border-radius:100px; padding:4px; gap:4px;
+  }
+  .sim-toggle button{
+    border:none; background:transparent; color:var(--navy-70);
+    font-family:'Space Grotesk',sans-serif; font-size:13.5px; font-weight:600;
+    padding:9px 18px; border-radius:100px; cursor:pointer; transition:all .2s;
+  }
+  .sim-toggle button.active{background:var(--navy); color:var(--sand);}
+  .sim-presets{display:flex; gap:8px; flex-wrap:wrap;}
+  .preset-btn{
+    border:1px solid var(--line); background:var(--sand); color:var(--navy-70);
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600;
+    padding:8px 14px; border-radius:100px; cursor:pointer; transition:all .2s;
+  }
+  .preset-btn:hover{border-color:var(--teal); color:var(--teal-dark);}
+  .preset-btn.active{background:var(--sky); border-color:var(--teal); color:var(--teal-dark);}
+
+  .sim-body{display:grid; grid-template-columns:0.92fr 1.08fr; gap:36px; align-items:start;}
+  @media (max-width:900px){ .sim-body{grid-template-columns:1fr; gap:28px;} }
+
+  .sim-controls{display:flex; flex-direction:column; gap:22px;}
+  .slider-group{display:flex; flex-direction:column; gap:8px;}
+  .slider-head{display:flex; justify-content:space-between; align-items:baseline;}
+  .slider-head label{font-size:13.5px; font-weight:600; color:var(--navy);}
+  .slider-val{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; color:var(--teal-dark);}
+  .slider-sub{font-size:12px; color:var(--navy-45);}
+  input[type="range"].zilal-range{
+    -webkit-appearance:none; appearance:none; width:100%; height:6px;
+    border-radius:100px; background:var(--sand-2); outline:none; cursor:pointer;
+  }
+  input[type="range"].zilal-range::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:20px; height:20px;
+    border-radius:50%; background:var(--teal); border:3px solid var(--white);
+    box-shadow:0 2px 8px rgba(11,31,43,0.25); cursor:pointer; transition:transform .15s;
+  }
+  input[type="range"].zilal-range::-webkit-slider-thumb:hover{transform:scale(1.12);}
+  input[type="range"].zilal-range::-moz-range-thumb{
+    width:20px; height:20px; border-radius:50%; background:var(--teal);
+    border:3px solid var(--white); box-shadow:0 2px 8px rgba(11,31,43,0.25); cursor:pointer;
+  }
+
+  .impact-strip{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
+    padding-top:18px; border-top:1px solid var(--line);
+  }
+  .impact-pill{
+    background:var(--sand); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+  }
+  .impact-pill .ival{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px; color:var(--navy);}
+  .impact-pill .ilbl{font-size:11.5px; color:var(--navy-45); margin-top:2px;}
+
+  .sim-outputs{display:flex; flex-direction:column; gap:20px;}
+  .sim-kpis{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  @media (max-width:500px){ .sim-kpis{grid-template-columns:1fr;} }
+  .kpi-card{
+    background:var(--sand); border:1px solid var(--line); border-radius:14px; padding:18px 20px;
+  }
+  .kpi-card.highlight{background:#F3FBF9; border-color:var(--teal);}
+  .kpi-card .knum{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px; color:var(--navy); line-height:1.1;}
+  .kpi-card.highlight .knum{color:var(--teal-dark);}
+  .kpi-card .klbl{font-size:11.5px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--navy-45); margin-top:6px;}
+  .kpi-card .ksub{font-size:12px; color:var(--navy-70); margin-top:4px;}
+
+  .mix-box{background:var(--sand); border:1px solid var(--line); border-radius:14px; padding:16px 18px;}
+  .mix-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12.5px; font-weight:600;}
+  .mix-bar{display:flex; height:10px; border-radius:100px; overflow:hidden; background:var(--sand-2); gap:2px;}
+  .mix-seg{height:100%; transition:width .25s ease;}
+  .mix-seg.solar{background:var(--gold);}
+  .mix-seg.parking{background:var(--teal);}
+  .mix-seg.ev{background:var(--navy);}
+  .mix-legend{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:10px; font-size:12px; color:var(--navy-70);}
+  .mix-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .mix-dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+  .nda-badge{
+    display:inline-flex; align-items:center; gap:6px; margin-top:10px;
+    font-size:11.5px; color:var(--navy-70); background:var(--white);
+    border:1px dashed var(--line); border-radius:8px; padding:6px 10px;
+  }
+
+  .chart-box{background:var(--sand); border:1px solid var(--line); border-radius:14px; padding:18px 20px;}
+  .chart-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+  .chart-head span{font-size:12.5px; font-weight:600; color:var(--navy);}
+  .chart-head small{font-size:11.5px; color:var(--navy-45);}
+  .chart-svg{width:100%; height:auto; display:block;}
+
+  .sim-footer{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    margin-top:24px; padding-top:20px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--navy-45);
+  }
+
+  /* ---------- DEPLOYMENT STRIP ---------- */
+  .deploy-strip{
+    margin-top:40px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:860px){ .deploy-strip{grid-template-columns:1fr;} }
+  .deploy-step{
+    background:var(--white); border:1px solid var(--line); border-radius:14px; padding:24px;
+  }
+  .deploy-step .dnum{font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; color:var(--gold); letter-spacing:0.12em; margin-bottom:8px;}
+  .deploy-step h4{font-family:'Space Grotesk',sans-serif; font-size:16px; margin-bottom:6px;}
+  .deploy-step p{font-size:13.5px; color:var(--navy-70);}
 
   /* ---------- TRACTION ---------- */
   .traction{background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
@@ -349,6 +468,7 @@
     <div class="navlinks">
       <a href="#problem">Problem</a>
       <a href="#solution">Solution</a>
+      <a href="#simulator">Simulator</a>
       <a href="#market">Market</a>
       <a href="#traction">Traction</a>
     </div>
@@ -509,9 +629,9 @@
 
     <div class="locked-wrap">
       <div>
-        <div class="locked-tag">🔒 Under NDA</div>
-        <h3>Additional revenue layers, not shown here.</h3>
-        <p>Zilal's full model includes further monetization streams built into the same physical footprint — disclosed to verified investors as part of the deck.</p>
+        <div class="locked-tag">🔒 Under NDA — Upside Layers</div>
+        <h3>Additional revenue layers on top of the base payback.</h3>
+        <p>The core solar, parking, and EV layers pay back the asset on their own. Zilal's full model adds higher-margin monetization streams on the same footprint — disclosed to verified investors under NDA.</p>
         <div class="locked-chip-row">
           <span class="locked-chip">🔒 Energy Resale</span>
           <span class="locked-chip">🔒 Advertising &amp; Data</span>
@@ -550,19 +670,151 @@
   </div>
 </section>
 
-<!-- UNIT ECONOMICS -->
-<section id="economics">
+<!-- UNIT ECONOMICS & INTERACTIVE SIMULATOR -->
+<section id="simulator">
   <div class="wrap">
     <div class="econ-head">
-      <div class="eyebrow">Unit Economics</div>
-      <h2>Strong fundamentals on a single 300-spot lot.</h2>
-      <p>Every deployment is sized to pay back capital in roughly three years, then run for two decades of high-margin recurring revenue.</p>
+      <div class="eyebrow">Interactive Lot Simulator</div>
+      <h2>Model any Dubai parking lot in real time.</h2>
+      <p>Adjust lot size, district, EV charger mix, and occupancy to inspect base-case economics using Dubai solar yield (~1,900 kWh/kWp/yr) and DEWA tariff benchmarks. Switch between Investor and Landowner views.</p>
     </div>
-    <div class="econ-grid">
-      <div class="econ-cell"><div class="val">$250K–$300K</div><div class="lbl">ANNUAL REVENUE</div></div>
-      <div class="econ-cell"><div class="val">$600K–$800K</div><div class="lbl">CAPEX</div></div>
-      <div class="econ-cell"><div class="val">~3 Years</div><div class="lbl">PAYBACK PERIOD</div></div>
-      <div class="econ-cell"><div class="val">20–25 Years</div><div class="lbl">INFRASTRUCTURE LIFESPAN</div></div>
+
+    <div class="sim-shell">
+      <div class="sim-topbar">
+        <div class="sim-toggle" role="tablist" aria-label="Simulator view">
+          <button type="button" id="viewInvestor" class="active" data-view="investor">Investor View</button>
+          <button type="button" id="viewLandowner" data-view="landowner">Landowner View</button>
+        </div>
+        <div class="sim-presets" aria-label="Dubai district presets">
+          <button type="button" class="preset-btn active" data-preset="dso">Dubai Silicon Oasis</button>
+          <button type="button" class="preset-btn" data-preset="alquoz">Al Quoz (Fleet)</button>
+          <button type="button" class="preset-btn" data-preset="jvc">JVC / JLT</button>
+        </div>
+      </div>
+
+      <div class="sim-body">
+        <div class="sim-controls">
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="simSpots">Parking Spots</label>
+              <span class="slider-val" id="valSpots">300 spots</span>
+            </div>
+            <input type="range" id="simSpots" class="zilal-range" min="100" max="600" step="25" value="300">
+            <div class="slider-sub">Modular steel solar canopy (~1.5 kWp bifacial PV per bay)</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="simEv">EV Charger Coverage</label>
+              <span class="slider-val" id="valEv">10% (30 bays)</span>
+            </div>
+            <input type="range" id="simEv" class="zilal-range" min="5" max="25" step="1" value="10">
+            <div class="slider-sub">Blended AC (AED 0.70/kWh) + DC fast chargers (AED 1.20/kWh)</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="simOcc">Average Daily Utilization</label>
+              <span class="slider-val" id="valOcc">58%</span>
+            </div>
+            <input type="range" id="simOcc" class="zilal-range" min="35" max="80" step="1" value="58">
+            <div class="slider-sub">Shaded lots sustain higher summer occupancy across Dubai</div>
+          </div>
+
+          <div class="impact-strip">
+            <div class="impact-pill">
+              <div class="ival" id="outKwp">450 kWp</div>
+              <div class="ilbl">Installed Solar Capacity</div>
+            </div>
+            <div class="impact-pill">
+              <div class="ival" id="outMwh">855 MWh/yr</div>
+              <div class="ilbl">Clean Energy Generated</div>
+            </div>
+            <div class="impact-pill">
+              <div class="ival" id="outCo2">370 t/yr</div>
+              <div class="ilbl">CO₂ Emissions Avoided</div>
+            </div>
+            <div class="impact-pill">
+              <div class="ival">-18°C to -22°C</div>
+              <div class="ilbl">Peak Cabin Heat Reduction</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-outputs">
+          <div class="sim-kpis">
+            <div class="kpi-card highlight">
+              <div class="knum" id="kpi1Val">$284K</div>
+              <div class="klbl" id="kpi1Lbl">Annual Base Revenue</div>
+              <div class="ksub" id="kpi1Sub">$947 / spot / yr (excl. NDA layers)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="knum" id="kpi2Val">$660K</div>
+              <div class="klbl" id="kpi2Lbl">Estimated CAPEX</div>
+              <div class="ksub" id="kpi2Sub">$2,200 / spot turnkey installed</div>
+            </div>
+            <div class="kpi-card highlight">
+              <div class="knum" id="kpi3Val">3.2 yrs</div>
+              <div class="klbl" id="kpi3Lbl">Net Payback Period</div>
+              <div class="ksub" id="kpi3Sub">After O&amp;M &amp; landowner rev-share</div>
+            </div>
+            <div class="kpi-card">
+              <div class="knum" id="kpi4Val">$1.40M</div>
+              <div class="klbl" id="kpi4Lbl">10-Year Net Cashflow</div>
+              <div class="ksub" id="kpi4Sub">20–25 yr infrastructure lifespan</div>
+            </div>
+          </div>
+
+          <div class="mix-box" id="mixBox">
+            <div class="mix-head">
+              <span>Base Annual Revenue Breakdown</span>
+              <span id="mixTotal" style="color:var(--teal-dark);">$284K / yr</span>
+            </div>
+            <div class="mix-bar">
+              <div class="mix-seg solar" id="segSolar" style="width:28%;"></div>
+              <div class="mix-seg parking" id="segParking" style="width:45%;"></div>
+              <div class="mix-seg ev" id="segEv" style="width:27%;"></div>
+            </div>
+            <div class="mix-legend">
+              <span><i class="mix-dot" style="background:var(--gold);"></i>Solar: <b id="legSolar">$80K</b></span>
+              <span><i class="mix-dot" style="background:var(--teal);"></i>Smart Parking: <b id="legParking">$128K</b></span>
+              <span><i class="mix-dot" style="background:var(--navy);"></i>EV Charging: <b id="legEv">$76K</b></span>
+            </div>
+            <div class="nda-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--gold);"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Additional high-margin revenue layers (DOOH, data, energy resale) excluded here — shared under NDA.</div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-head">
+              <span id="chartTitle">10-Year Cumulative Net Cashflow (Investor)</span>
+              <small id="chartSub">USD · Base case before NDA upside</small>
+            </div>
+            <svg id="simChart" class="chart-svg" viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg" aria-label="10-year cumulative cashflow chart"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-footer">
+        <span>Indicative Dubai model (DEWA Red Slab AED 0.44/kWh, EV unified tariff AED 0.70 AC / AED 1.20 DC, 1,900 kWh/kWp/yr).</span>
+        <a href="#contact" class="btn btn-primary" id="simCta" style="padding:11px 20px; font-size:13.5px;">Request Custom Model for This Lot →</a>
+      </div>
+    </div>
+
+    <div class="deploy-strip">
+      <div class="deploy-step">
+        <div class="dnum">01 · WEEKS 1–6</div>
+        <h4>Site Survey &amp; DEWA Approvals</h4>
+        <p>Structural shading study, Shams Dubai solar interconnection, and EV CPO permitting handled end-to-end.</p>
+      </div>
+      <div class="deploy-step">
+        <div class="dnum">02 · WEEKS 7–18</div>
+        <h4>Phased Modular EPC Build</h4>
+        <p>Standardized galvanized steel canopies, bifacial panels, and chargers installed in phases so the lot stays open.</p>
+      </div>
+      <div class="deploy-step">
+        <div class="dnum">03 · LIVE OPERATIONS</div>
+        <h4>AI Pricing &amp; Automated Yield</h4>
+        <p>Dynamic occupancy pricing, fleet EV scheduling, and O&amp;M managed by Zilal across a 20–25 year asset life.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -670,6 +922,243 @@
 </footer>
 
 <script>
+  /* ---------- INTERACTIVE LOT SIMULATOR ---------- */
+  (function(){
+    const PRESETS = {
+      dso:    { label: 'Dubai Silicon Oasis', spots: 300, evPct: 10, occ: 58, parkRate: 3.15, evDailyKwh: 38 },
+      alquoz: { label: 'Al Quoz (Fleet)',     spots: 300, evPct: 15, occ: 64, parkRate: 2.55, evDailyKwh: 52 },
+      jvc:    { label: 'JVC / JLT',           spots: 250, evPct: 10, occ: 62, parkRate: 3.45, evDailyKwh: 34 }
+    };
+
+    let currentView = 'investor';
+    let currentPreset = 'dso';
+
+    const elSpots = document.getElementById('simSpots');
+    const elEv    = document.getElementById('simEv');
+    const elOcc   = document.getElementById('simOcc');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const viewBtns   = document.querySelectorAll('.sim-toggle button');
+
+    const fmtK = (n) => {
+      const abs = Math.abs(n);
+      const sign = n < 0 ? '-' : '';
+      if (abs >= 1e6) return sign + '$' + (abs / 1e6).toFixed(2) + 'M';
+      return sign + '$' + Math.round(abs / 1000) + 'K';
+    };
+
+    function compute() {
+      const spots = parseInt(elSpots.value, 10);
+      const evPct = parseInt(elEv.value, 10);
+      const occ   = parseInt(elOcc.value, 10);
+      const p     = PRESETS[currentPreset];
+
+      const kwp = Math.round(spots * 1.5);
+      const annualKwh = kwp * 1900; // Dubai bifacial yield ~1,900 kWh/kWp/yr
+      const annualMwh = Math.round(annualKwh / 1000);
+      const co2Tons   = Math.round(annualMwh * 0.43);
+
+      const evBays = Math.max(4, Math.round(spots * (evPct / 100)));
+      const dcBays = Math.max(2, Math.round(evBays * 0.15));
+      const acBays = Math.max(2, evBays - dcBays);
+
+      // Turnkey CAPEX: modular steel + bifacial PV (~$1,750/spot) + smart parking/AI (~$180/spot) + EV chargers
+      const capex = Math.round(spots * 1930 + acBays * 2200 + dcBays * 18000);
+
+      // Annual EV energy sold (kWh/yr) — scaled by occupancy & district fleet demand
+      const occFactor = occ / 58;
+      const evKwhYr = Math.round((acBays * p.evDailyKwh * 0.72 + dcBays * p.evDailyKwh * 2.1) * 330 * occFactor);
+      const solarToEvKwh = Math.min(evKwhYr * 0.65, annualKwh * 0.55);
+      const solarOffsetKwh = Math.max(0, annualKwh - solarToEvKwh);
+
+      // Revenue streams (USD, 1 USD = 3.67 AED):
+      // 1) Solar offset at DEWA Red Slab AED 0.44/kWh ($0.12/kWh)
+      const revSolar = Math.round(solarOffsetKwh * 0.12);
+      // 2) EV Charging: blended AC ($0.19/kWh) + DC ($0.33/kWh), net of grid electricity for non-solar portion
+      const blendedEvPrice = (acBays * 0.19 + dcBays * 0.33) / evBays;
+      const gridEvCost = Math.max(0, evKwhYr - solarToEvKwh) * 0.12;
+      const revEv = Math.round(evKwhYr * blendedEvPrice - gridEvCost);
+      // 3) AI Smart Parking: shaded dynamic yield across 330 active days
+      const revParking = Math.round(spots * (occ / 100) * p.parkRate * 330 * 0.62);
+
+      const grossRev = revSolar + revParking + revEv;
+      const opex = Math.round(grossRev * 0.13 + spots * 24); // O&M, cleaning, insurance, software
+      const landownerShareYr1_3 = Math.round(grossRev * 0.08); // Low grace share during payback
+      const landownerSharePost  = Math.round(grossRev * 0.18); // Step-up post-payback
+
+      // Build 10-year cumulative cashflow arrays
+      const invSeries = [-capex];
+      const loSeries  = [0];
+      let invCum = -capex;
+      let loCum  = 0;
+      let paybackYrs = null;
+
+      for (let yr = 1; yr <= 10; yr++) {
+        const loPay = (invCum < 0) ? landownerShareYr1_3 : landownerSharePost;
+        const netInv = grossRev - opex - loPay;
+        const prevCum = invCum;
+        invCum += netInv;
+        loCum  += loPay;
+        if (paybackYrs === null && invCum >= 0) {
+          paybackYrs = (yr - 1) + (-prevCum / netInv);
+        }
+        invSeries.push(Math.round(invCum));
+        loSeries.push(Math.round(loCum));
+      }
+      if (paybackYrs === null) paybackYrs = capex / Math.max(1, grossRev - opex - landownerShareYr1_3);
+
+      const ebitdaYr1 = grossRev - opex - landownerShareYr1_3;
+
+      return {
+        spots, evPct, occ, evBays, dcBays, acBays,
+        kwp, annualMwh, co2Tons,
+        capex, revSolar, revParking, revEv, grossRev,
+        ebitdaYr1, landownerShareYr1_3, landownerSharePost,
+        paybackYrs, invSeries, loSeries,
+        presetLabel: p.label
+      };
+    }
+
+    function renderChart(series, isInvestor) {
+      const svg = document.getElementById('simChart');
+      const W = 540, H = 165, padL = 46, padR = 14, padT = 16, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const minV = Math.min(0, ...series);
+      const maxV = Math.max(100000, ...series);
+      const range = maxV - minV || 1;
+      const yOf = (v) => padT + ((maxV - v) / range) * plotH;
+      const zeroY = yOf(0);
+      const barW = Math.floor(plotW / series.length) - 8;
+
+      let html = '';
+      // Zero baseline
+      html += `<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="#0B1F2B" stroke-opacity="0.22" stroke-width="1"/>`;
+      // Top guide
+      html += `<line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#DCD5C6" stroke-dasharray="3 3" stroke-width="1"/>`;
+      html += `<text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="10" fill="#6F7B82" font-family="Inter,sans-serif">${fmtK(maxV)}</text>`;
+      html += `<text x="${padL - 6}" y="${zeroY + 3}" text-anchor="end" font-size="10" fill="#6F7B82" font-family="Inter,sans-serif">$0</text>`;
+      if (minV < 0) {
+        html += `<text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="10" fill="#6F7B82" font-family="Inter,sans-serif">${fmtK(minV)}</text>`;
+      }
+
+      series.forEach((v, i) => {
+        const x = padL + i * (plotW / series.length) + 4;
+        const y = v >= 0 ? yOf(v) : zeroY;
+        const h = Math.max(2, Math.abs(yOf(v) - zeroY));
+        const fill = v < 0 ? '#D4A24C' : (isInvestor ? '#0F9B8E' : '#0B1F2B');
+        html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="3" fill="${fill}" opacity="${v < 0 ? '0.85' : '0.92'}"/>`;
+        html += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#6F7B82" font-family="Space Grotesk,sans-serif">Y${i}</text>`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function update() {
+      const m = compute();
+
+      document.getElementById('valSpots').textContent = `${m.spots} spots`;
+      document.getElementById('valEv').textContent    = `${m.evPct}% (${m.evBays} bays · ${m.dcBays} DC)`;
+      document.getElementById('valOcc').textContent   = `${m.occ}%`;
+
+      document.getElementById('outKwp').textContent = `${m.kwp.toLocaleString()} kWp`;
+      document.getElementById('outMwh').textContent = `${m.annualMwh.toLocaleString()} MWh/yr`;
+      document.getElementById('outCo2').textContent = `${m.co2Tons.toLocaleString()} t/yr`;
+
+      // Revenue mix bar
+      const total = Math.max(1, m.grossRev);
+      document.getElementById('mixTotal').textContent = `${fmtK(m.grossRev)} / yr`;
+      document.getElementById('segSolar').style.width   = ((m.revSolar / total) * 100).toFixed(1) + '%';
+      document.getElementById('segParking').style.width = ((m.revParking / total) * 100).toFixed(1) + '%';
+      document.getElementById('segEv').style.width      = ((m.revEv / total) * 100).toFixed(1) + '%';
+      document.getElementById('legSolar').textContent   = fmtK(m.revSolar);
+      document.getElementById('legParking').textContent = fmtK(m.revParking);
+      document.getElementById('legEv').textContent      = fmtK(m.revEv);
+
+      if (currentView === 'investor') {
+        document.getElementById('kpi1Val').textContent = fmtK(m.grossRev);
+        document.getElementById('kpi1Lbl').textContent = 'Annual Base Revenue';
+        document.getElementById('kpi1Sub').textContent = `$${Math.round(m.grossRev / m.spots)} / spot / yr (excl. NDA layers)`;
+
+        document.getElementById('kpi2Val').textContent = fmtK(m.capex);
+        document.getElementById('kpi2Lbl').textContent = 'Estimated CAPEX';
+        document.getElementById('kpi2Sub').textContent = `$${Math.round(m.capex / m.spots).toLocaleString()} / spot turnkey`;
+
+        document.getElementById('kpi3Val').textContent = `${m.paybackYrs.toFixed(1)} yrs`;
+        document.getElementById('kpi3Lbl').textContent = 'Net Payback Period';
+        document.getElementById('kpi3Sub').textContent = `Yr 1–3 EBITDA ~${fmtK(m.ebitdaYr1)}/yr`;
+
+        document.getElementById('kpi4Val').textContent = fmtK(m.invSeries[10]);
+        document.getElementById('kpi4Lbl').textContent = '10-Year Net Cashflow';
+        document.getElementById('kpi4Sub').textContent = 'After CAPEX, O&M & rev-share';
+
+        document.getElementById('chartTitle').textContent = '10-Year Cumulative Net Cashflow (Investor)';
+        document.getElementById('chartSub').textContent   = 'USD · Base case before NDA upside';
+        renderChart(m.invSeries, true);
+      } else {
+        document.getElementById('kpi1Val').textContent = '$0';
+        document.getElementById('kpi1Lbl').textContent = 'Landowner CAPEX';
+        document.getElementById('kpi1Sub').textContent = 'Zilal funds & maintains 100% of build';
+
+        document.getElementById('kpi2Val').textContent = `${fmtK(m.landownerSharePost)}/yr`;
+        document.getElementById('kpi2Lbl').textContent = 'Post-Payback Annual Income';
+        document.getElementById('kpi2Sub').textContent = `${fmtK(m.landownerShareYr1_3)}/yr during payback period`;
+
+        document.getElementById('kpi3Val').textContent = `${m.spots} bays`;
+        document.getElementById('kpi3Lbl').textContent = 'Permanent Shaded Parking';
+        document.getElementById('kpi3Sub').textContent = `+ ${m.evBays} EV chargers (${m.dcBays} DC fast)`;
+
+        document.getElementById('kpi4Val').textContent = fmtK(m.loSeries[10]);
+        document.getElementById('kpi4Lbl').textContent = '10-Year Landowner Income';
+        document.getElementById('kpi4Sub').textContent = 'Zero capital outlay · 20–25 yr asset';
+
+        document.getElementById('chartTitle').textContent = '10-Year Cumulative Income (Landowner)';
+        document.getElementById('chartSub').textContent   = 'USD · Zero-CAPEX revenue share';
+        renderChart(m.loSeries, false);
+      }
+
+      // Wire CTA to pre-fill contact form with current simulation specs
+      const cta = document.getElementById('simCta');
+      cta.onclick = function() {
+        const msgBox = document.getElementById('msg');
+        const interest = document.getElementById('interest');
+        if (interest) interest.value = currentView === 'investor' ? 'Investor' : 'Landowner / Partner';
+        if (msgBox) {
+          msgBox.value = `Simulated ${m.spots}-spot lot in ${m.presetLabel} (${m.evPct}% EV, ${m.occ}% occupancy → ${fmtK(m.grossRev)}/yr base rev, ${m.paybackYrs.toFixed(1)} yr net payback). Please share the full model.`;
+        }
+      };
+    }
+
+    elSpots.addEventListener('input', update);
+    elEv.addEventListener('input', update);
+    elOcc.addEventListener('input', update);
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        presetBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPreset = btn.dataset.preset;
+        const p = PRESETS[currentPreset];
+        elSpots.value = p.spots;
+        elEv.value    = p.evPct;
+        elOcc.value   = p.occ;
+        update();
+      });
+    });
+
+    viewBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        viewBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        update();
+      });
+    });
+
+    update();
+  })();
+
+  /* ---------- CONTACT FORM ---------- */
   const form = document.getElementById('deckForm');
   const btn = document.getElementById('submitBtn');
   const ok = document.getElementById('msgOk');
