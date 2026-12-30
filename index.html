@@ -966,17 +966,18 @@
 
       // Annual EV energy sold (kWh/yr) — scaled by occupancy & district fleet demand
       const occFactor = occ / 58;
-      const evKwhYr = Math.round((acBays * p.evDailyKwh * 0.72 + dcBays * p.evDailyKwh * 2.1) * 330 * occFactor);
+      const acKwhYr = Math.round(acBays * p.evDailyKwh * 0.72 * 330 * occFactor);
+      const dcKwhYr = Math.round(dcBays * p.evDailyKwh * 2.1 * 330 * occFactor);
+      const evKwhYr = acKwhYr + dcKwhYr;
       const solarToEvKwh = Math.min(evKwhYr * 0.65, annualKwh * 0.55);
       const solarOffsetKwh = Math.max(0, annualKwh - solarToEvKwh);
 
       // Revenue streams (USD, 1 USD = 3.67 AED):
       // 1) Solar offset at DEWA Red Slab AED 0.44/kWh ($0.12/kWh)
       const revSolar = Math.round(solarOffsetKwh * 0.12);
-      // 2) EV Charging: blended AC ($0.19/kWh) + DC ($0.33/kWh), net of grid electricity for non-solar portion
-      const blendedEvPrice = (acBays * 0.19 + dcBays * 0.33) / evBays;
+      // 2) EV Charging: volume-weighted AC ($0.19/kWh) + DC ($0.33/kWh), net of grid electricity for non-solar portion
       const gridEvCost = Math.max(0, evKwhYr - solarToEvKwh) * 0.12;
-      const revEv = Math.round(evKwhYr * blendedEvPrice - gridEvCost);
+      const revEv = Math.round(acKwhYr * 0.19 + dcKwhYr * 0.33 - gridEvCost);
       // 3) AI Smart Parking: shaded dynamic yield across 330 active days
       const revParking = Math.round(spots * (occ / 100) * p.parkRate * 330 * 0.62);
 
@@ -985,7 +986,7 @@
       const landownerShareYr1_3 = Math.round(grossRev * 0.08); // Low grace share during payback
       const landownerSharePost  = Math.round(grossRev * 0.18); // Step-up post-payback
 
-      // Build 10-year cumulative cashflow arrays
+      // Build 10-year cumulative cashflow arrays with mid-year payback pro-rating
       const invSeries = [-capex];
       const loSeries  = [0];
       let invCum = -capex;
@@ -993,14 +994,25 @@
       let paybackYrs = null;
 
       for (let yr = 1; yr <= 10; yr++) {
-        const loPay = (invCum < 0) ? landownerShareYr1_3 : landownerSharePost;
-        const netInv = grossRev - opex - loPay;
-        const prevCum = invCum;
+        let loPay, netInv;
+        if (invCum < 0) {
+          const preNet = grossRev - opex - landownerShareYr1_3;
+          if (invCum + preNet >= 0 && preNet > 0) {
+            const preFrac = -invCum / preNet;
+            const postFrac = 1 - preFrac;
+            paybackYrs = (yr - 1) + preFrac;
+            loPay = Math.round(landownerShareYr1_3 * preFrac + landownerSharePost * postFrac);
+            netInv = grossRev - opex - loPay;
+          } else {
+            loPay = landownerShareYr1_3;
+            netInv = preNet;
+          }
+        } else {
+          loPay = landownerSharePost;
+          netInv = grossRev - opex - loPay;
+        }
         invCum += netInv;
         loCum  += loPay;
-        if (paybackYrs === null && invCum >= 0) {
-          paybackYrs = (yr - 1) + (-prevCum / netInv);
-        }
         invSeries.push(Math.round(invCum));
         loSeries.push(Math.round(loCum));
       }
@@ -1117,14 +1129,24 @@
         renderChart(m.loSeries, false);
       }
 
-      // Wire CTA to pre-fill contact form with current simulation specs
+      // Wire CTA to pre-fill contact form without erasing user-written notes
       const cta = document.getElementById('simCta');
       cta.onclick = function() {
         const msgBox = document.getElementById('msg');
         const interest = document.getElementById('interest');
         if (interest) interest.value = currentView === 'investor' ? 'Investor' : 'Landowner / Partner';
         if (msgBox) {
-          msgBox.value = `Simulated ${m.spots}-spot lot in ${m.presetLabel} (${m.evPct}% EV, ${m.occ}% occupancy → ${fmtK(m.grossRev)}/yr base rev, ${m.paybackYrs.toFixed(1)} yr net payback). Please share the full model.`;
+          const summary = `Simulated ${m.spots}-spot lot in ${m.presetLabel} (${m.evPct}% EV, ${m.occ}% occupancy → ${fmtK(m.grossRev)}/yr base rev, ${m.paybackYrs.toFixed(1)} yr net payback). Please share the full model.`;
+          const prevAuto = msgBox.dataset.autoSummary || '';
+          const cur = msgBox.value.trim();
+          if (!cur || cur === prevAuto) {
+            msgBox.value = summary;
+          } else if (prevAuto && cur.startsWith(prevAuto)) {
+            msgBox.value = summary + cur.slice(prevAuto.length);
+          } else {
+            msgBox.value = summary + '\n\n' + cur;
+          }
+          msgBox.dataset.autoSummary = summary;
         }
       };
     }
