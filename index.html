@@ -107,15 +107,45 @@
 
   /* ---------- HERO ---------- */
   .hero{
-    padding:168px 0 0 0;
+    padding:156px 0 40px 0;
     position:relative;
     overflow:hidden;
+    background:
+      radial-gradient(620px circle at 85% 18%, rgba(212,162,76,0.12), transparent 65%),
+      radial-gradient(560px circle at 12% 70%, rgba(15,155,142,0.08), transparent 65%),
+      linear-gradient(to right, rgba(11,31,43,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11,31,43,0.03) 1px, transparent 1px),
+      var(--sand);
+    background-size:auto, auto, 48px 48px, 48px 48px, auto;
   }
   .hero-grid{
-    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
-    padding-bottom:40px;
+    display:grid; grid-template-columns:1.08fr 0.92fr; gap:56px; align-items:center;
+    padding-bottom:32px;
   }
   @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--white); border:1px solid var(--line); border-radius:100px;
+    padding:6px 14px 6px 10px; margin-bottom:22px;
+    font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600;
+    color:var(--navy); letter-spacing:0.04em;
+    box-shadow:0 4px 16px -8px rgba(11,31,43,0.18);
+  }
+  .hero-pill .pulse{
+    width:8px; height:8px; border-radius:50%; background:var(--teal);
+    box-shadow:0 0 0 4px rgba(15,155,142,0.18);
+  }
+  .hero-badges{
+    display:flex; gap:10px; flex-wrap:wrap;
+    position:absolute; top:16px; left:16px; z-index:2;
+  }
+  .hero-badge{
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(8px);
+    border:1px solid var(--line); border-radius:100px;
+    padding:5px 11px; font-family:'Space Grotesk',sans-serif;
+    font-size:11.5px; font-weight:600; color:var(--navy);
+  }
+  .hero-badge b{color:var(--teal-dark);}
   .hero h1{
     font-size:clamp(40px, 5.4vw, 66px);
     line-height:1.04;
@@ -196,19 +226,43 @@
   .card{
     background:var(--white);
     border:1px solid var(--line);
-    border-radius:16px;
-    padding:32px 28px;
-    transition:transform .25s, box-shadow .25s;
+    border-radius:18px;
+    padding:34px 28px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s, box-shadow .25s, border-color .25s;
   }
-  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--teal), var(--gold));
+    opacity:0; transition:opacity .25s;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:rgba(15,155,142,0.4);}
+  .card:hover::before{opacity:1;}
+  .card-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;}
+  .card-idx{font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; color:var(--gold); letter-spacing:0.12em;}
   .card .ic{
-    width:44px; height:44px; border-radius:12px;
-    background:var(--sky);
+    width:46px; height:46px; border-radius:12px;
+    background:var(--sky); color:var(--teal-dark);
     display:flex; align-items:center; justify-content:center;
-    margin-bottom:20px;
   }
-  .card h3{font-size:18px; margin-bottom:10px;}
+  .card h3{font-size:18.5px; margin-bottom:10px;}
   .card p{font-size:14.5px; color:var(--navy-70);}
+
+  .founder-bar{
+    margin-top:44px;
+    background:var(--sand); border:1px solid var(--line); border-radius:16px;
+    padding:24px 28px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+  }
+  .founder-bar blockquote{
+    font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:500;
+    color:var(--navy); max-width:620px; line-height:1.4;
+  }
+  .founder-meta{display:flex; flex-direction:column; gap:2px; text-align:right;}
+  @media (max-width:760px){ .founder-meta{text-align:left;} }
+  .founder-meta strong{font-family:'Space Grotesk',sans-serif; font-size:14.5px; color:var(--navy);}
+  .founder-meta span{font-size:12.5px; color:var(--navy-45);}
 
   /* ---------- LOCKED PANEL ---------- */
   .locked-wrap{
@@ -481,20 +535,25 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">AI Solar Smart Parking · Dubai, UAE</div>
+        <div class="hero-pill"><span class="pulse"></span>Pilot Stage · 2 Landowner LOIs Secured · Dubai, UAE</div>
         <h1>Every parking lot in Dubai is an <em>idle asset.</em><br>We turn it on.</h1>
         <p class="lede">Zilal (ظل — "shade") converts underused parking lots into solar-powered, AI-managed infrastructure — generating clean energy, smart parking revenue, and EV charging income from a single site.</p>
         <div class="btn-row">
-          <a href="#contact" class="btn btn-primary">Request the Deck →</a>
-          <a href="#solution" class="btn btn-ghost">See how it works</a>
+          <a href="#simulator" class="btn btn-primary">Try Lot Simulator →</a>
+          <a href="#contact" class="btn btn-ghost">Request the Deck</a>
         </div>
         <div class="hero-stats">
           <div class="stat"><div class="num">4–6</div><div class="lbl">Revenue streams<br>per asset</div></div>
-          <div class="stat"><div class="num">~3 yrs</div><div class="lbl">Typical<br>payback period</div></div>
+          <div class="stat"><div class="num">~3 yrs</div><div class="lbl">Target net<br>payback</div></div>
           <div class="stat"><div class="num">20–25 yrs</div><div class="lbl">Infrastructure<br>lifespan</div></div>
         </div>
       </div>
       <div class="skyline-box">
+        <div class="hero-badges">
+          <span class="hero-badge"><b>450 kWp</b> Solar</span>
+          <span class="hero-badge"><b>-20°C</b> Shade</span>
+          <span class="hero-badge"><b>AC + DC</b> EV Ready</span>
+        </div>
         <svg class="skyline-svg" viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -611,31 +670,40 @@
     </div>
     <div class="cards">
       <div class="card">
-        <div class="ic">☀️</div>
+        <div class="card-top">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div>
+          <span class="card-idx">01</span>
+        </div>
         <h3>Solar Canopy Systems</h3>
-        <p>Elevated solar canopies generate clean energy while providing permanent shade for vehicles and pedestrians below.</p>
+        <p>Elevated bifacial solar canopies generate clean energy while cutting summer cabin heat by ~20°C for vehicles below.</p>
       </div>
       <div class="card">
-        <div class="ic">🅿️</div>
+        <div class="card-top">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div>
+          <span class="card-idx">02</span>
+        </div>
         <h3>AI-Powered Smart Parking</h3>
         <p>Dynamic pricing and real-time occupancy detection maximize utilization and revenue per spot, automatically.</p>
       </div>
       <div class="card">
-        <div class="ic">🔌</div>
+        <div class="card-top">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <span class="card-idx">03</span>
+        </div>
         <h3>EV Charging Hubs</h3>
-        <p>Integrated charging infrastructure captures growing EV demand right where cars already park for hours at a time.</p>
+        <p>Integrated AC and DC fast-charging captures growing Dubai EV and B2B fleet demand right where cars sit idle.</p>
       </div>
     </div>
 
     <div class="locked-wrap">
       <div>
-        <div class="locked-tag">🔒 Under NDA — Upside Layers</div>
+        <div class="locked-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Under NDA — Upside Layers</div>
         <h3>Additional revenue layers on top of the base payback.</h3>
         <p>The core solar, parking, and EV layers pay back the asset on their own. Zilal's full model adds higher-margin monetization streams on the same footprint — disclosed to verified investors under NDA.</p>
         <div class="locked-chip-row">
-          <span class="locked-chip">🔒 Energy Resale</span>
-          <span class="locked-chip">🔒 Advertising &amp; Data</span>
-          <span class="locked-chip">🔒 + additional layers</span>
+          <span class="locked-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Energy Resale</span>
+          <span class="locked-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Advertising &amp; Data</span>
+          <span class="locked-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> + additional layers</span>
         </div>
       </div>
       <a href="#contact" class="btn btn-primary" style="white-space:nowrap;">Request Full Model →</a>
@@ -857,6 +925,13 @@
         <div class="tlabel">Scale</div>
         <h4>Multi-location expansion</h4>
         <p>Partnership growth and platform launch across the UAE.</p>
+      </div>
+    </div>
+    <div class="founder-bar">
+      <blockquote>“Zilal is not just parking or solar. It is a distributed infrastructure platform monetizing urban space at scale.”</blockquote>
+      <div class="founder-meta">
+        <strong>Nicholas Fernandes</strong>
+        <span>Co-Founder · 1x Exit (CreditSage) · Dubai, UAE</span>
       </div>
     </div>
   </div>
